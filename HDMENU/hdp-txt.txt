@@ -1,0 +1,249 @@
+                       --   Beschrijving van HDP's   --
+
+    1.0 Inleiding
+
+    Deze tekst is dus bedoelt voor degenen die interesse hebben in het 
+    maken van externe uitbreidingen van HD-Menu, de HDP's.
+    Het maken ervan is niet simpel, er zijn aardig wat beperkingen maar 
+    dit zal u allemaal in deze tekst lezen. Wat wel voordeel is dat er al 
+    een paar routines klaar zijn. Zoals bijvoorbeeld de routine die een 
+    tekst op het scherm zet of een window oproept.
+
+    1.1 Beperkingen
+
+    Laat ik als eerste maar beginnen met de beperkingen.
+
+    - Het is niet mogelijk om de pagina's 0,1 en 3 van screen 6 te 
+      veranderen. Deze worden namelijk door HD-Menu zelf al gebruikt. 
+      Wilt u deze toch gebruiken dan moet de inhoud hiervan bewaard worden 
+      in het ram-geheugen.
+    - De ruimte voor HDP's is beperkt. De ruimte die beschikbaar is is 
+      slechts 16kB groot. En deze loopt van &H8000 tot &HBFFF.
+    - Er kan maximaal 1 window tegelijkertijd op het scherm worden gezet. 
+      Met uitzondering van het window dat wordt opgeroepen bij eventuele 
+      foutmeldingen.
+
+    1.2 Beschrijving verschillende HD-Menu routines.
+
+    In het bijgeleverde voorbeeld staan in het begin 10 jumps. Deze jumps 
+    springen naar de enige routines uit HD-Menu die gebruikt mogen worden 
+    door de HDP's. Het zijn er niet veel maar wel de meest belangrijke.
+
+    ROUT:   Deze jump springt naar het hoofdprogramma van HD-Menu. Dit 
+            hoofdprogramma zorgt voor de onder andere voor de 
+            cursor-besturing. 
+
+    PRTPOP: Dit is de routine die een window op het scherm plaats. Een 
+            window moet opgebouwd zijn zoals in het voorbeeld staat. Dit 
+            wordt later verder uitgelegd.
+
+            In:  HL = Adres window.
+            Uit: Niets
+
+    POPWEG: Deze routine haalt het window van het scherm. En herstelt 
+            daarbij ook de tabel met coordinaten die gebruikt wordt bij 
+            het indrukken van de linker-muisknop of spatiebalk. Het is dus 
+            zeer belangrijk dat u deze routine gebruikt om een window van 
+            het scherm af te halen.
+
+    DSKER1: Deze routine plaatst een window met een foutmelding erin op 
+            het scherm. De string met de foutmelding erin moet worden 
+            afgesloten met een 0 en mag niet langer zijn dan 1 regel.
+
+            In:  HL = Adres tekststring
+            Uit: Niets
+
+    PRTERR: Deze routine plaats ook een window op het scherm. Dit window 
+            is de window die ook voor foutmeldingen gebruikt wordt. In 
+            gebruik is deze hetzelfde als PRTPOP.
+
+            In:  HL = Adres window.
+            Uit: Niets
+           
+    SPOINT: Dit is geen routine maar een adres. Voor het gemak is er wel 
+            een JP voor geplaatst zodat de hele tabel in 1 keer kan worden 
+            uitgelezen.
+            Dit adres wordt gebruikt bij diskfouten. Hiermee kan u 
+            aangeven naar welke programmadeel gesprongen moet worden na 
+            een fatale diskfout, dus na een abort.
+
+            SPOINT  : Stackpointer
+            SPOINT+2: Adres voor jump na diskfout.
+
+    BEEP:   Geeft een beep-geluidje.
+
+    ERRWEG: Deze haalt het window dat door PRTERR is neergezet weer weg.        
+
+    PRTTEX: Plaatst een tekststring op het scherm. De opbouw van zo'n 
+            string is als volgt:
+                
+                DB LOGOPR : De logische operatie
+                DB X,Y    : Startcoordinaten (X is de helft van de echte x 
+                            coordinaat !)
+                DB "    " : Tekst
+                DB 255    : Einde tekst
+
+            In de tekst kan er ook nog van coordinaat of operatienummer 
+            verandert worden. Dit kan als volgt: 
+                
+                DB 253,LOGOPR
+                DB 254,X,Y  
+
+            In:  HL = adres tekststring
+            Uit: Niets.
+
+    CHGLIN: Met deze routine kan een regel ge-edit worden.        
+        
+            In:  HL = adres te editten regel, eindigen met 0
+                 BC = coordinaten van regel op scherm
+                 A  = Maximale lengte regel
+            Uit: Niets
+
+    INIARR: Deze routine herstelt het pijltje als een pijltje.
+
+    INIWAR: Deze routine maakt van het pijltje een klokje.
+
+    MEMBUF: Dit is geen routine maar een adres. Dit is adres voor het 
+            geheugenblok van de segmenten die door HD-Menu zijn 
+            aangevraagd. Voor elk segment is aangegeven met 2 bytes. Het 
+            einde is aangegeven met 0.
+        
+    PUTSE4: Deze routine zet een segment in page 1 (&H4000-&H7FFF), zorg 
+            er wel voor dat als er een andere routine uit HD-Menu wordt 
+            aangeroepen de oude geheugensituatie weer herstelt is.
+        
+            Het eerste byte is het slotnummer en het tweede het 
+            mappernummer, als ze beiden nul zijn dan betekent dat dat er 
+            geen segmenten meer zijn. HD-Menu reserveert maximaal 256 Kb, 
+            16 segmenten. 
+            Om er meer segmenten nodig zijn moeten deze zelf gereserveerd 
+            worden.
+    
+    SEGMEN: Dit is het segment van page 1 waarin HD-Menu staat. Deze moet 
+            dus gebruikt worden om de oude geheugensituatie te herstellen.
+
+    CALMSR: Deze routine roept een funktie uit de DOS 2 Mapper support 
+            routines.
+
+    ARRDAT: Dit is een adres, hierin staan de coordinaten van de cursor op 
+            het scherm, eerste de y-coordinaat en dan de x-coordinaat.
+
+    ONSCR:  Dit is ook een adres, hiermee kan de cursorbesturing worden 
+            uitgeschakeld, zodat dit eventueel zelf geregeld kan worden.
+    
+            0 = Alles door HD-Menu laten regelen
+            1 = Niets door HD-Menu laten regelen
+            2 = Alleen uitlezen door HD-Menu laten regelen maar niet 
+                'VPOKEN' zodat de cursor niet zichtbaar verplaatst wordt.
+
+    STRIG: Dit is ook een adres, de eerste byte geeft de linker muisknop 
+           aan, de tweede de rechter muisknop.
+
+           Als een byte 0 is is de muisknop niet ingedrukt anders wel. Dit 
+           adres moet zelf gereset worden.
+
+    BDOS:  Deze routine doet eigenlijk hetzelfde als CALL 5. Alleen zal er 
+           na een fout gesprongen worden naar het adres dat met SPOINT is 
+           ingesteld, het is daarom aan te raden om deze te gebruiken en 
+           niet CALL 5.
+
+    2.0 Opbouw Window
+
+    De eerste vier bytes bestaan uit: 
+        - X-coordinaat linkerbovenhoek/2
+        - Y-coordinaat linkerbovenhoek
+        - Breedte in pixels/2
+        - Hoogte                  
+    
+    Daarna kunnen er gevulde balken, niet gevulde balken en lijnen 
+    getekend worden.
+
+        DW 0, aantal balken of lijnen.
+        DW 101, Begin X-coordinaat
+        DW &h1020, Begin Y-Coordinaat en Eind Y-coordinaat            
+        DW 200, Eind X-coordinaat
+        DW 1, Kleur
+
+    Kleur 0 : zwart \
+          1 : rood   \ Dit zijn wel de standaard HD-Menu kleuren.
+          2 : blauw  /
+          3 : wit   /
+
+
+    Dan kunnen de teksten geplaatst worden, de opbouw hiervan is gelijk 
+    aan die van PRTTEX.
+
+    Daarna komt er een adres die na het opbouwen wordt aangeroepen, dan 
+    kunnen er nog wat getallen worden ingevuld of plaatjes gekopieerd 
+    worden. Een extra opbouw routine dus.
+
+    En als laatst moeten de plekken aangegeven worden waar de cursor op 
+    moet reageren als de linker muisknop wordt ingedrukt.
+    
+        DW &H5167, Linker bovenhoek, X en Y coordinaat.
+        DW &H586E, Rechter onderhoek
+        DW ENDHDP, adres waarheen moet worden gesprongen, hier kan ook het 
+                   adres van een menu staan.
+    
+WINDO2: RET
+
+
+WINDOW: DB       103,81,50,47
+        DW       0
+        DW       3,208,&H5D67,304,0,208,&H6973,304,0,208,&H757F,304,0
+        DW       0
+        DB       2,115,83,"Switch CPU",253,4,254,123,95,"Z80"
+        DB       254,122,107,"R800",254,114,119,"R800 Dram"
+        DB       255
+        DW       WINDO2
+        DW       &H5167,&H586E,ENDHDP,&H5D68,&H6798,Z80
+        DW       &H6968,&H7398,R800,&H7568,&H7F98,R800D,0
+
+    2.1 Opbouw menu:
+
+    Eerst volgen er 5 bytes, bijvoorbeeld DB 0,54,46,27,64.
+
+    Aan de 0 kan de routine die de adressen uit het window haalt zien dan 
+    het om een menu gaat en dan de routine aanroept die het menu op het 
+    scherm zet.
+
+    54 is de X-coordinaat van de linkerbovenhoek gedeelt door 2.
+
+    46 is de breedte gedeelt door 2
+
+    27 is de hoogte, het handigst is om per regel uit te gaan van 9 
+    pixels, dus als er in een menu 8 opties staan ga dan uit van 72 
+    pixels.
+
+    64 is de Y-coordinaat van de linkerbovenhoek.
+
+    Dan volgende de adressen van de verschillende routines die aangeroepen 
+    moet worden bij het kiezen van een optie.
+    
+    0 betekent einde opties
+    1 betekent geen optie, bijvoorbeeld een lijntje om een scheiding aan 
+      te geven tussen de opties.
+
+    Daarna volgende de omschrijvingen van de opties, deze worden gescheiden 
+    met 0.
+    
+    MENU1:  DB    0,54,46,27,64
+            DW    WINDO2,WINDO2,WINDO2,0
+            DB    "Insert",0,"Delete",0,"Update",0
+
+
+    
+    Dit is alle technische informatie die nodig is om een HDP te maken, ik 
+    moet nog wel benadrukken dat het echt niet eenvoudig is maar een 
+    voordeel is dat al een hoop werk gedaan is.
+
+    Mochten er vragen zijn laat het mij dan weten.
+    
+    Meusesoft
+    WWWWWWWWW
+    Rainier Maas
+    van Zeggelenlaan 301
+    2524 AK  Den Haag
+    r_maas@dataweb.nl
+
+

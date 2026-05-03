@@ -1,0 +1,6 @@
+SD Snatcher (MSX2 / MSX2+ / 1989 / Konami)
+
+SDSNAT1O.DSK -- 1st Disk (Copy Protection Existed!/Needs SCC+ Cartridge)
+SDSNAT1C.DSK -- 1st Disk (Copy Protection Removed!/Needs SCC+ Cartridge)
+SDSNAT2,DSK  -- 2nd Disk (Needs SCC+ Cartridge)
+SDSNAT3.DSK  -- 3rd Disk (Needs SCC+ Cartridge)

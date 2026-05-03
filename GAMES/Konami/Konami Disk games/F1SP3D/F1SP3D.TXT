@@ -1,0 +1,5 @@
+F-1 Spirit 3D Special (MSX2+ / 1988 / Konami)
+
+F1SP3D1.DSK -- 1st Disk (Demo Disk)
+F1SP3D2.DSK -- 2nd Disk (Game Disk #1)
+F1SP3D3.DSK -- 3rd Disk (Game Disk #2)

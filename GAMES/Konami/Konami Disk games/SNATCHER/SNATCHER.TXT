@@ -1,0 +1,5 @@
+Snatcher (MSX2 / MSX2+ / 1990 / Konami)
+
+SNATCHE1.DSK -- 1st Disk (Needs SCC+ Cartridge)
+SNATCHE2,DSK -- 2nd Disk (Needs SCC+ Cartridge)
+SNATCHE3.DSK -- 2rd Disk (Needs SCC+ Cartridge)

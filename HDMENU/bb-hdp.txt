@@ -1,0 +1,149 @@
+                                    BB.HDP
+                                    WWWWWW
+
+    BB.HDP is een eenvoudige versie van BB (bestands beheerder).
+    In tegenstelling tot BB, is BB.HDP alleen te gebruiken in combinatie
+    met HD-MENU 3.1.
+    BB.HDP draait op iedere MSX 2 computer met DOS 2.xx mits er minimaal 
+    32 Kb RAM geheugen vrij is. Is er niet genoeg geheugen vrij dat wordt 
+    BB.HDP niet opgestart.
+    Er mogen maximaal 512 bestanden in de directory staan, staan er meer 
+    in dan wordt de rest genegeerd.
+
+    Vanaf hier wordt het drukken van de linkermuisknop of spatiebalk, 
+    aanklikken of klikken genoemd.
+
+    BB.HDP is op te starten door met het pijltje van HD-MENU op extern te 
+    gaan staan en aan te klikken.
+    Er komt nu een window tevoorschijn. In dit window staan de namen van
+    de aanwezige externe programma's voor HD-MENU.
+    Ga nu met het pijltje naar BB en klik nogmaals.
+    In het midden van het scherm verschijnt nu het werkscherm van BB.HDP.
+    Tevens wordt nu inhoud van de huidige directory getoond.
+    BB.HDP toont alleen de directory die ook in HD-MENU getoond wordt.
+    Subdirectory's worden niet getoond.
+    Staan er meer dan 14 bestanden in de lijst dan is het mogelijk om ook 
+    de rest van die bestanden op het scherm te krijgen.
+    Het tonen van de rest van de directory gebeurt op dezelfde manier als
+    bij HD-MENU 3. Doormiddel van de 2 pijltjes, of om grotere stappen te
+    maken doormiddel van het blokje wat tussen de 2 pijltjes instaat.
+
+    In de bestandenlijst staat 2 keer dezelfde bestandsnaam. De 2e 
+    bestandsnaam kan veranderd worden, door op het betreffende gedeelte te 
+    gaan staan met het pijltje en daarna te klikken, kan dit gedeelte 
+    veranderd worden.
+    Dit is mogelijk voor de bestandsnaam of voor de extensie. 
+    Hoeft er nu niets aan de naam veranderd te worden dan is het 
+    aanklikken van de linker naam voldoende.
+    De hele regel van wordt nu inverse. Dit is een teken dat dit bestand 
+    straks gecopieerd, hernoemd, verplaatst of verwijderd kan worden.
+    Het attribuutbit kan ook veranderd worden door met het pijltje op de 
+    desbetreffende letter te gaan staan en te klikken.
+    Als de letter een hoofdletter is dan betekent dit dat het attribuutbit 
+    gezet is en als het een kleine letter is dan betekent het dat deze 
+    niet gezet is. 
+    Soms wordt het archiefbit automatisch veranderd, hierover zo meer.
+
+    FOUTMELDINGEN
+    WWWWWWWWWWWWW
+    BB.HDP kent maar 2 foutmeldingen, nml. NOT READY en WRITE PROTECTED.
+    De overige foutmeldingen zoals een drive die niet bestaat, een subdir 
+    die niet bestaat worden opgevangen door de geselecteerde bestanden 
+    inverse te laten.
+
+    Het Kopi‰ren....
+    WWWWWWWWWWWWWWWWW
+    Voor het kopi‰ren van bestanden, moet het vakje COPY worden 
+    aangeklikt.
+    Er verschijnt nu een rechthoek over het werkscherm heen.
+    Het is de bedoeling dat hierin de drive/pathnaam wordt ingevuld.
+    Dit gaat als volgt: Ga met het pijltje naar het vakje dat net boven OK 
+    staat. Klik het aan en tik nu de drive/pathnaam in.
+    Return is einde invoeren.
+    Door nu met het pijltje OK aan te klikken start het kopi‰ren.
+    Om de tijd een beetje te doden wordt er getoond welk bestand er 
+    geladen/gecopieerd wordt.
+    Een eventuele verandering in de bestandsnaam/attribuut wordt tijdens 
+    het kopi‰ren ook veranderd.
+
+    Is het kopi‰ren gedaan, dan wordt automatisch het archivebit gereset.
+    Dit gebeurd nu alleen nog maar op het scherm, maar als het vakje 
+    RENAME wordt aangeklikt, dan wordt dit ook op (HARD)-DISK gedaan.
+    Het archivebit wordt alleen veranderd op de defaultdrive, dus niet de 
+    kopie.
+    Zijn er geen bestanden geselecteerd, dan wordt er ook niet gekopieerd.
+    De kopieermode wordt verlaten door het kleine vakje linksboven aan te 
+    klikken.
+
+    Het Hernoemen....
+    WWWWWWWWWWWWWWWWW
+    Voor het hernoemen van bestanden, moet het vakje RENAME worden 
+    aangeklikt. Nu worden alle bestanden die inverse zijn en die ook een 
+    naamsverandering hebben in de 2e bestandsnaam hernoemd.
+    Met deze optie worden ook de attributen van de bestanden veranderd.
+    Zijn er geen bestanden geselecteerd dan wordt er ook niet hernoemd.
+
+    Het Verplaatsen....
+    WWWWWWWWWWWWWWWWWWW
+    Er kunnen bestanden worden verplaatst door op het vakje MOVE te 
+    klikken. Er verschijnt dan een rechthoek over het werkscherm heen, 
+    waarin de subdir moet worden ingevoerd. Dit invoeren gebeurd op 
+    dezelfde manier als bij het copieeren.
+    Het verplaatsen wordt gestart door op OK te klikken.
+    De optie verplaatsen wordt geannuleerd door op het kleine rechthoekje 
+    linksboven te klikken.    
+
+    Het Verwijderen....
+    WWWWWWWWWWWWWWWWWWW
+    Voor het verwijderen van bestanden, moet het vakje DELETE worden 
+    aangeklikt. Daarna wordt er om een bevestiging gevraagd.
+    De bestanden worden pas verwijderd als er op OK wordt geklikt.
+    Is er een bestand schrijf beveiligd, dan blijft dit bestand inverse.
+    De optie verwijderen wordt geannuleerd door op het kleine rechthoekje 
+    linksboven te klikken.    
+    
+    Het Selecteren van bestanden...
+    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    Voor het selecteren van bestanden, moet het vakje SELECT FILES worden 
+    aangeklikt. Er kan nu een ingave van een selectie worden ingevoerd.
+    De invoer van wildcards is ook toegestaan. (b.v *.bas)
+    Nadat de invoer is gedaan, worden alle desbetreffende bestanden die 
+    aan deze voorwaarde voldoen inverse gemaakt.
+    
+
+    Het Vrijgeven van bestanden....
+    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    Voor het vrijgeven van bestanden, moet het vakje CLEAR TAGS worden 
+    aangeklikt.
+    Alle geselecteerde bestanden worden nu weer gewoon.
+
+    Het Inverteren van bestanden....
+    WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    Voor het inverse maken van bestanden, moet het vakje INVERSE TAGS 
+    worden aangeklikt.
+    Als er op dat moment nog geen bestanden zijn geselecteerd, dan worden 
+    alle bestanden inverse gemaakt.
+
+    Als er op dat moment wel een aantal bestanden zijn geselecteerd, dan 
+    worden deze weer vrijgegeven, en tegelijkertijd worden de bestanden 
+    die nog niet geselecteerd waren, inverse gemaakt.
+
+    Enkele opmerkingen
+    WWWWWWWWWWWWWWWWWW
+
+    Bij het zoeken naar geheugen worden de DOS 2 Mapper Support Routines 
+    gebruikt, deze routines werken prima samen met Memman en er kan dus 
+    niets fout gaan als Memman ingeladen is.
+    Het maximale geheugen wat gebruikt kan worden, is 128Kb.
+    
+    Disclaimer: Schade die wordt veroorzaakt door het gebruik van BB.HDP is 
+    niet te verhalen op ondergetekende.
+
+    Meusesoft
+    WWWWWWWWWWWWWWWWWWWW
+    Rainier Maas
+    van Zeggelenlaan 301
+    2524 AK  Den Haag
+    r_maas@dataweb.nl
+
+

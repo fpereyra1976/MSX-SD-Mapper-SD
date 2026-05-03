@@ -1,0 +1,439 @@
+    
+                           --    HD-Menu 3.1    --
+
+
+                        (c)1994 Meusesoft & Gerka-soft
+
+
+    1.0 Inleiding
+
+    HD-Menu 3.1 is een programma waarmee bestanden gestart of getoond 
+    kunnen worden. De vorige versies van HD-Menu konden dit ook al, het 
+    verschil met deze nieuwe versie is dat deze versie volledig 
+    muisgestuurd is in een grafische omgeving. 
+    Hierdoor ziet het overzicht van een directory er fraaier uit en door 
+    het gebruik van ikonen is het in 1 oogopslag duidelijk om wat voor een 
+    bestand het gaat. Ook nieuw is de mogelijkheid van het opzetten van 
+    groepen. Programma's die vaak gebruik worden kunnen in zo'n groep 
+    geplaatst worden, waardoor het gebruik van een (hard)-disk 
+    vereenvoudigd wordt.
+
+    1.1 Systeemeisen
+
+    HD-Menu 3 werkt op een MSX 2 (of hoger) die uitgerust is met MSX-DOS 2.
+    Verder is er nog minimaal 16 Kb aan vrij geheugen nodig, is dit niet 
+    aanwezig dan zal HD-Menu 3 niet opstarten.
+    Is er minden dan 64Kb aan vrij geheugen aanwezig dan is er geen 
+    mogelijkheid om een SHELL uit te voeren, dit komt voor op computers 
+    met 128KB RAM geheugen.
+
+    Deze HD-Menu is, in tegenstelling tot HD-Menu 2.x, maar in 1 vorm 
+    beschikbaar namelijk als MSX-Dos programma.
+
+    Een muis is aan te bevelen maar niet noodzakelijk. HD-Menu 3 werkt als 
+    er geen muis is aangesloten met de cursortoetsen, de spatiebalk (in 
+    plaats van de linker-muisknop) en de return-toets (in plaats van de 
+    rechter-muisknop).
+    Door op de SHIFT-toets te drukken is de snelheid van de cursortoetsen 
+    op te voeren.
+    Een harddisk is niet vereist maar wel aan te raden, anders is HD-Menu 
+    in het gebruik veel trager, misschien wel te traag.
+
+    1.2 Opstarten en installeren HD-Menu 3
+
+    HD-Menu 3 bestaat in principe uit 3 bestanden; HD-MENU.COM, HD-MENU.SC6 
+    en HD-MENU.INS.
+
+    Om HD-Menu zo flexibel mogelijk te laten werken is het aan te raden om 
+    in ieder geval HD-Menu.sc6 en HD-Menu.ins in 1 directory te plaatsen. 
+    Eventueel kunnen ook de bestanden met de extensie HDP naar deze 
+    directory gekopieerd worden. Dit zijn kleine programma's die HD-Menu 
+    extern kunnen uitbreiden.
+    Daarna stelt u het environment item HD-Menu in op die directory zodat 
+    als HD-Menu wordt opgestart de bestanden zonden problemen gevonden 
+    kunnen worden.
+    
+    Bijvoorbeeld heeft de twee bestanden staan in de directory 
+    A:\UTILS\HD-MENU. Om HD-Menu de bestanden te laten vinden stelt u het 
+    environment item als volgt in: SET HD-MENU=A:\UTILS\HD-MENU.
+    
+    Bij dit programma zijn al een paar HD-Menu.ins geleverd. Deze zijn 
+    ingesteld voor verschillende printers, er is bijvoorbeeld NMS1431.INS 
+    bijgeleverd. Om deze te gebruiken hernoemt u deze in HD-Menu.ins door 
+    REN NMS1431.INS HD-MENU.INS.
+
+    Bij het opstarten van HD-Menu kan eventueel een naam van een groep 
+    worden meegegeven. Deze wordt dan automatisch geopend. Het gebruik van 
+    groepen wordt later uitgelegd. 
+
+    Als u HD-Menu heeft verlaten via de shell optie, is het niet nodig om 
+    HD-Menu.com opnieuw op te starten. Om terug te keren naar HD-Menu typt 
+    u EXIT in.
+
+    2.0 Schermoverzicht
+
+    Aan de bovenkant van het scherm zijn 2 balken. In de bovenste balk 
+    staan de namen van de menu's. De andere balk geeft de huidige 
+    directory of groep aan en er staan twee pijltjes in deze balk. Met 
+    deze pijltjes is het mogelijk om de directory-lijst te laten scrollen.
+    Aan de rechterkant van het scherm is een blokje waarmee er sneller door 
+    de directory-lijst gesprongen kan worden.
+    De rest van het scherm wordt gebruikt voor het tonen van de bestanden 
+    met de daarbij horende ikonen.
+
+    2.1 Laden/tonen van bestanden
+
+    Als HD-Menu wordt opgestart dan verschijnt de huidige directory in 
+    beeld. HD-Menu kan maximaal 678 bestanden inlezen uit een directory. 
+    Om nu een programma daarvan te laden of te tonen verplaatst u 
+    het pijltje naar dat programma toe. Dan drukt u op de linker muisknop 
+    of op de spatiebalk en de naam van dit bestand verandert van kleur. 
+    Dit betekent dat het bestand geselecteerd is.
+    Drukt u nu weer op de linker muisknop dan wordt het programma geladen.
+
+    Doet u het bovenstaande bij een directory dan wordt deze directory de 
+    vaste directory.
+
+    Drukt op een bestand met de rechter-muisknop of return-toets dan 
+    verschijnt er een balk met bestandsinformatie. Hierin staat de naam 
+    van het bestand, attributen, datum van laatste aanpassing, tijd van 
+    laatste aanpassing en om wat voor soort bestand het gaat.
+    Om deze balk te laten verdwijnen zet u het pijltje op het lege blokje 
+    linksboven in de balk en drukt u op de linker-muisknop.
+
+
+    2.2 Ondersteunde formaten
+
+    HD-Menu 3 herkent de volgende extensies:
+
+      - BAS,LDR                  Basic programma
+      - BIN                      ML-programma (kan niet gestart worden)
+      - COM en BAT               MSX-DOS programma/Batch bestand
+      - TXT,ASC,HLP,DOC,GEN,INC  ASCII tekstbestand
+      - SC?,SR?,GE5              Plaatje
+      - FNT                      Dynamic Publisher font
+      - CHR                      Font (kan niet getoond worden)
+      - TSR                      Memman TSR (TL.COM moet op schijf staan)
+      - STP                      Dynamic Publisher stempel
+      - PCT                      Dynamic Publisher pagina
+      - PCK,PCP                  PCM Sample (Alleen voor Turbo R)
+      - PMA,LZH                  Archive bestand
+      - HDM                      HD-Menu hoofdgroep.
+      - HDP                      HD-Menu programma's, hierover later meer.
+
+    Verder nog enkele andere extensies maar deze kunnen niet getoond of 
+    gestart worden.
+
+    2.3 Dos-programma's en batch-bestanden
+
+    Bij het aanklikken van een dos-programma of batch-bestand komt er een 
+    balk te voorschijn. Hierin kunt u de parameters of bestandsnaam 
+    intypen die u normaal op de commandline van MSX-DOS 2 meegeeft. Door 
+    in de balk te klikken verschijnt er een cursor en kunnen de parameters 
+    ingevoerd worden.
+
+    Als het verkeerde programma is aangeklikt kan er op 'cancel' geklikt 
+    worden en er het programma wordt niet ingeladen.
+    
+    Door op 'Ok' te drukken wordt HD-Menu verlaten en het programma 
+    opgestart. Bij het verlaten van dit programma wordt er weer naar 
+    HD-Menu teruggekeert. In de groepen kan er ook gekozen worden om niet 
+    terug te keren, maar dit wordt in dat hoofdstuk uitgelegd.
+
+    2.4 ASCII bestanden en Archive bestanden
+
+    Als een ASCII-bestand of een archive-bestand (*.PMA en *.LZH) is 
+    aangeklikt dan verschijnt de tekst op het scherm. Door de muis nu 
+    omhoog of omlaag te bewegen gaat de tekst dezelfde kant op scrollen. 
+    Dit kan gestopt worden door de muis de tegenovergestelde kant op te 
+    schuiven.
+
+    Door op de linker muisknop te drukken wordt de tekst uitgeprint als de 
+    printer online staat. Het printen kan onderbroken worden met de 
+    toetscombinatie CTRL-STOP.
+
+    Om weer naar HD-Menu terug te keren drukt u op de rechter muisknop of 
+    op de return-toets.
+
+    In het menu 'File' staat de optie 'Show file', deze optie houdt in dat 
+    elk programma of bestand zal worden ingeladen en als tekst op het 
+    scherm zal komen. Hierdoor kunnen dan ook batch-bestanden bekeken 
+    worden.
+
+    2.5 Plaatjes
+
+    Een plaatje moet uit een binair bestand bestaan. Dit is wel zo'n 
+    beetje de meest gangbare vorm op de MSX. HD-Menu kiest zelf het scherm 
+    waarop het plaatje getoond worden, dit is afhankelijk van de extensie 
+    van het plaatje.
+    Is een plaatje een MSX2+ plaatje en heeft uw MSX niet de V9958, dan 
+    wordt het plaatje in scherm 8 getoond.
+
+    Staat een plaatje op het scherm dan wordt er nog eventueel een palet 
+    bij geladen.
+
+    Door op de linker muisknop te drukken wordt er een screendump op de 
+    printer gemaakt als deze online staat. Dit kan in alle schermen, ook 
+    in scherm 10, 11 en 12.
+
+    Bij sommige niet MSX-printers lijkt het alsof HD-Menu vast staat als er
+    op de linker muisknop is gedrukt, terwijl de printer offline staat.
+    Dit is echter niet het geval, als HD-MENU alle data heeft verzonden
+    naar de printer die off-line staat zal HD-MENU weer werken.
+
+    Om weer terug naar HD-Menu te keren drukt u op de rechter-muisknop
+
+    2.6 Dynamic Publisher fonts en stempels
+
+    Als zo'n bestand is aangeklikt dan wordt deze op het scherm getoond. 
+    Met de rechter-muisknop wordt er weer naar HD-Menu teruggekeerd.    
+
+    2.7 Memman TSR
+
+    Bij het inladen van een Memman TSR moet wel TL.COM op de disk staan. 
+    HD-Menu gaat namelijk naar de MSX-DOS 2 omgeving en start TL.COM zelf 
+    op om daarna weer naar HD-Menu terug te gaan.
+
+    Mocht Memman nog niet ingeladen zijn dan volgt er een foutmelding.
+
+    2.8 Dynamic Publisher pagina's
+
+    Als zo'n bestand is aangeklikt dan wordt deze ingeladen en op het 
+    scherm getoond (dit kan even duren). Door de muis op en neer te 
+    bewegen kan er door de pagina gelopen worden.
+
+    Om weer terug te keren drukt u op de rechter-muisknop.
+
+    2.9 PCM Sample (Alleen Turbo R)
+
+    Als zo'n bestand is gekozen verschijnt er een blok, daarna wordt het 
+    bestand ingeladen.
+
+    Als de sample is ingeladen wordt deze ten gehore gebracht door op de 
+    'play'-knop te drukken.
+
+    Om de afspeelsnelheid te veranderen klikt u met het pijltje in het 
+    balkje. De snelheid is afhankelijk van het aantal blokjes dat daarin 
+    staat, vier blokjes is het snelst.
+
+    3.0 Groepen
+
+    In groepen kunt u programma's plaatsen die u vaak gebruikt en ook 
+    een beetje bij elkaar horen. Bijvoorbeeld een groep toepassingen of 
+    spellen.
+    Bij de programma's kunt u dan zelf een ikoon kiezen, hierdoor is het 
+    overzicht dan nog beter als in de file manager, waar elk bestandssoort 
+    zijn eigen ikoon heeft. Elke groep kan maximaal 110 programma's 
+    bevatten.
+
+    3.1 Aanmaken hoofdgroep
+
+    Een hoofdgroep is een bestand met extensie HDM. Om zo'n groep te maken 
+    kiest u in het menu 'file' de optie 'create group'. Er verschijnt een 
+    blok met daarin een balk, als u met het pijltje deze balk aanklikt 
+    verschijnt er een cursor waarmee de naam ingevoerd kan worden. Deze 
+    naam moet wel een geldige bestandsnaam kunnen opleveren, dus geen 
+    spaties, punten, komma's, enz.
+
+    Let er wel op dat de HDM en HSG bestanden niet buiten HD-Menu om 
+    gewist of verandert worden. Hierdoor kunnen de groepen namelijk 
+    onbruikbaar worden.
+
+    3.2 Toevoegen/verwijderen/veranderen programma's in groepen.
+
+    Om een programma aan een groep toe te voegen opent u eerst de groep 
+    waar het programma in moet komen. Dan kiest u in het menu 'file' de 
+    optie 'add program'. 
+    Nu verschijnt er een groot blok waarin u de volgende zaken in moet 
+    stellen: - Naam programma, spreekt voor zich.
+             - Chdir, hierachter zet u de directory welke de huidige moet 
+                      zijn bij het opstarten van het programma (dit hoeft 
+                      bij een subgroep niet ingevuld te worden)
+             - Filename, hierachter zet u de naam met eventueel de 
+                         directory van het toe te voegen programma.
+             - Soort programma, linksonder staan 3 cirkeltjes, 1 voor 
+                                group, dos program en basic program. 
+                                Hiermee geeft u aan om wat voor een 
+                                programma het gaat. 
+             - ikoon, met de twee pijlen aan weerszijden van het blokje 
+                      kiest u het juiste ikoon voor het programma.
+             - shell, hiermee kunt u aangeven of er bij het verlaten van 
+                      het programma teruggekeert moet worden naar HD-Menu. 
+                      Deze optie is alleen van toepassing bij de MSX-DOS 
+                      programma's.
+
+    In sommige gevallen is het noodzakelijk dat er bij DOS programma's ook 
+    de extensie .COM wordt meegegeven. Staat deze er niet bij dan word 
+    eerst COMMAND2.COM ingeladen en daarna het programma. In principe 
+    maakt het dus niets uit, maar bij programma's die veel TPA geheugen 
+    nodig hebben zoals Quintus is dit belangrijk.
+ 
+    Om dit programma nu toe te voegen klikt u met het pijltje in het 
+    blokje Ok. Wilt u het programma niet toe voegen aan de groep klikt u 
+    in het blokje linksboven.
+
+    Als een programma verandert moet worden klikt u het desbetreffende 
+    programma eerst een keer aan. De naam is nu van kleur verandert. Dan 
+    kiest u uit het menu 'file' de optie 'Change program'. Een soortgelijk 
+    blok als bij 'add program' verschijnt. Alleen is nu het cirkeltje van 
+    groep verwijdert. Voor de rest geldt dezelfde procedure als die 
+    hierboven is beschreven.
+
+    Moet een groep worden verandert dan verschijnt er een kleiner blok met 
+    daarin de mogelijkheid om de naam of het ikoon te veranderen. Dit 
+    werkt ook op dezelfde wijze als hierboven is beschreven.
+
+    Wilt u een programma verwijderen dan klikt u het desbetreffende 
+    programma een keer aan. De kleur van de naam is nu verandert. Dan 
+    kiest u uit het menu 'file' de optie 'delete program', daarna wordt 
+    het programma verwijdert.
+
+    Alle programma's kunnen verwijderd en veranderd worden behalve het 
+    programma waaronder file manager en previous GRP staat. Deze zijn 
+    namelijk noodzakelijk om door de verschillende groepen en sub-groepen 
+    te wandelen.
+
+    3.3 HD-Menu programma's
+
+    Het is mogelijk om HD-Menu extern uit te breiden. Dit gebeurt via de 
+    .HDP bestanden. Deze moeten dan in de directory worden gezet die 
+    ingesteld is met SET HD-MENU. De eerste 8 HDP's worden dan in het menu 
+    'extern' geplaatst.
+
+    Er zijn er 3 bijgeleverd; TIME.HDP, geeft de huidige tijd
+                              CALENDER.HDP, toont een kalendermaand met de 
+                                            de huidige datum erbij.
+                              SWT-CPU.HDP, deze geeft turbo R-gebruikers de 
+                                           mogelijkheid om binnen HD-Menu 
+                                           tussen de Z80 en de R800 te     
+                                           switchen.
+    4.0 Ikonen veranderen
+
+    De ikonen die gebruikt worden in HD-Menu kunt u zelf veranderen. Om 
+    dit te doen kiest u uit menu 1 de optie 'icon editor'. Er verschijnt 
+    een blok met daarin een klein ikoon en daarnaast een uitvergroting van 
+    dit ikoon.
+
+    Om dit ikoon nu te veranderen kiest u eerst een kleur uit het palet 
+    van 4 kleuren, dit doet u door op de juiste kleur te klikken met het 
+    pijltje. Daarna kunt u aan de gang gaan en het ikoon tekenen.
+
+    Als het ikoon klaar is is deze nog niet in het geheugen bewaard, dit 
+    doet u door op 'Save te klikken'. Bent u echter niet tevreden met het 
+    eindresultaat kunt u de originele nog terughalen, behalve als u al op 
+    'save' heeft gedrukt. Het terughalen kan door middel van 'Restore'
+    
+    Wilt u het ikoon op schijf vastleggen dan klikt u op 'Disk'. Dan wordt 
+    het bestand HD-Menu.SC6 aangepast.
+
+    4.1 Instellingen
+
+    In HD-Menu kunnen verschillende zaken worden ingesteld; kleuren, 
+    pijlsnelheid, zoeknaam, attributen en printer.
+
+    4.1.1 Instellen scherm
+
+    Hiervoor kiest u in menu 1 'settings' en daarna 'Screen'. In het blok 
+    dat verschijnt kunnen 3 zaken verandert worden; de kleuren, de 
+    snelheid van het pijltje en de positie van het beeld op de monitor.
+
+    Om een kleur te veranderen kiest u eerst de kleur die u wilt 
+    veranderen door op het juiste blokje te klikken. Daarna stelt u de 
+    rood, groen en blauw waarde naar uw wens in.
+
+    De positie van het scherm kan verandert worden door op de 4 pijltjes 
+    te klikken die naast het beeldschermpje staan. 
+
+    En de snelheid van de pijl kunt u veranderen door het juiste aantal 
+    blokjes in het balk te zetten. Vier blokjes is het snelst.
+
+    4.1.2 Instellen selectie    
+    
+    Met deze instellingen is het mogelijk om de bestanden in te stellen 
+    waar HD-Menu naar moet zoeken.
+
+    De volgende zaken kunnen ingesteld worden:
+
+    Search for  : de naam waarnaar gezocht moet worden, natuurlijk zijn 
+                  wild-cards toegestaan. Het is ook mogelijk om meerdere 
+                  zoeknamen in te voeren alleen kost dit wel meer tijd, 
+                  bijvoorbeeld *.TXT+*.COM.
+
+    Pathname    : de directory waar HD-Menu bij het opstarten in begint.
+    
+    En verder kunnen enkele attributen ingesteld worden.
+
+    4.1.3 Printer
+
+    Hiermee kunt u de printercodes instellen die gebruikt worden bij de 
+    screendump. 
+
+    Er zijn al een paar voorbeelden meegeleverd.
+
+    De volgende zaken kunnen ingesteld worden:
+    
+    Start print         : De code die bij begin moet worden meegegeven.
+
+    Start line          : De code die bij het begin van een regel moet 
+                          worden meegegeven.
+
+    End line            : De code die het einde van de regel aangeeft.
+
+    Next line           : De code waardoor de printer naar de volgende 
+                          regel gaat.
+
+    End print           : De code die meegegeven moet worden als de 
+                          screendump klaar is.
+
+    Exception code      : Bij sommige printers mag een bepaalde code niet 
+                          bij het grafisch printen meegegeven worden. Deze 
+                          moet dan hier worden ingesteld.
+
+    Replace by          : De code waardoor de code die staat bij 
+                          'Exception code' moet worden vervangen.
+
+    Laserprinter        : Als een printer bij grafisch printen horizontaal 
+                          print dan moet dit aangeklikt worden. Er worden 
+                          dan 128 bytes per regel verzonden, zorg er dus 
+                          voor dat de code die u opgeeft ook uitgaat van 
+                          128 bytes.
+
+    7 bits parallel     : Als een printen vertikaal print en 7 punten 
+                          tegelijk printen dan moet dit worden aangeklikt. 
+                          Er worden dan 1024 bytes per regel verzonden.
+
+    8 bits parallel     : Zelfde als 7 bits parallel alleen 8 punten 
+                          tegelijk.
+
+    Turn bitsequence    : Als de bytes in bitvolgorde moeten worden 
+                          omgedraaid dan moet dit aangeklikt zijn.
+
+    4.1.4 Save
+
+    Met deze optie worden alle instellingen bewaard in HD-MENU.INS.    
+
+    4.2 Stoppen.
+
+    Om het HD-Menu te verlaten drukt u met de muisknop op het menu 'quit'. 
+    Daarna zijn er 3 keuzes mogelijk, namelijk:
+
+        - MSX-Dos   : Verlaat HD-Menu en ga naar MSX-DOS. Met deze optie 
+                      is het niet mogelijk om met EXIT terug te keren.     
+                      Maar het maakt niet uit of u naar Basic gaat.
+        
+        - MSX-Basic : Verlaat HD-Menu en ga naar Basic.
+
+        - Shell     : keer terug naar MSX-DOS. Met EXIT kan weer naar 
+                      HD-Menu worden teruggekeerd. Let er wel op dat als u 
+                      dan naar Basic gaat er 64Kb van het geheugen verloren 
+                      gaat. Het is dan namelijk niet meer mogelijk om terug 
+                      te keren, en zo dit geheugen vrij te geven.
+
+
+    Meusesoft                       Gerka-soft
+    WWWWWWWWWWWWWWWWWWWWWW          WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    Rainier Maas                    Gerard Hoogerwerf
+    van Zeggelenlaan 301            Roerdompstraat 4
+    2524 AK  Den Haag               3471 XM Kamerik
+    r_maas@dataweb.nl
+

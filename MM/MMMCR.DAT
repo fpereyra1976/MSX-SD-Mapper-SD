@@ -1,0 +1,82 @@
+
+;＞＞＞＞＞＞   キーマクロ･データファイル  ＭＭ ver 2 以降用   ＜＜＜＜＜＜
+;      ＞＞＞＞＞                                          ＜＜＜＜＜
+;            ＞＞＞＞ 1993,1994,1995 Copyright (C)MOGU ＜＜＜＜
+
+;==============================================================================
+;                      ■ キーマクロの書式について ■
+;
+;	?)<command[option]> TAB or SPACE ['comment] [;rem]
+;	^         ^                           ^        ^
+;	|         |                           |        + 画面表示されないｺﾒﾝﾄ
+;	|         |                           |
+;	|         |                           + ｺﾏﾝﾄﾞ名の代わりに表示されるｺﾒﾝﾄ
+;	|         |
+;	|         + 実行させたいｺﾏﾝﾄﾞの入力 (ﾏｸﾛの使用が可能)
+;	|
+;	+ ｷｰﾏｸﾛに割り当てる英数字の入力
+;
+;==============================================================================
+
+
+0)
+1)OPFXSD $C /d1			'Flash DSK as disk 1
+2)OPFXSD $C /d2			'Flash DSK as disk 2
+3)OPFXSD $C /d3			'Flash DSK as disk 3
+4)OPFXSD $C /d4			'Flash DSK as disk 4
+5)OPFXSD $C /d5			'Flash DSK as disk 5
+6)OPFXSD $C /d6			'Flash DSK as disk 6
+7)OPFXSD $C /d7			'Flash DSK as disk 7
+8)OPFXSD $C /d8			'Flash DSK as disk 8
+9)OPFXSD $C /d9			'Flash DSK as disk 9
+A)OPFXSD $C /A16		'Load ROM as ASCII16
+B)
+C)
+D)
+E)OPFXSD $C /E			'Load Konami ROM (English)
+F)
+G)
+H)OPFXSD $C /H60		'Load ROM and select 60Hz
+I)
+J)OPFXSD $C /J			'Load Konami ROM (Japanese)
+K)
+L)
+M)
+N)
+O)
+P)OPFXSD $C /P1			'Load ROM and clone PSG
+Q)
+R)
+S)OPFXSD $C /U			'Load ROM and disable subslots
+T)OPFXSD $C /8			'Load ROM and enable turbo mode
+U)
+V)
+W)
+X)
+Y)
+Z)
+
+
+;▼▲ 使用可能のマクロ命令一覧表 ▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲
+;
+;	$A =	出力ドライブ名（ファイル名入力指定があった時のみ有効）
+;	$F =	入力されたファイル名（ファイル名入力指定があった時のみ有効）
+;	$C =	カーソルファイル名（拡張子を含む）
+;	$X =	カーソルファイル名 (拡張子を含まない）
+;	$D =	カレントドライブ名
+;	$d =	テンポラリドライブ名
+;	$J =	漢字モードでの実行
+;	$K =	実行後キー入力待ち
+;	$k =	一つコマンドを終える毎にキー入力待ち
+;	$P =	カレントディレクトリのパス
+;	$R =	一行改行
+;	$T =	タグファイルの連続実行（拡張子を含む）
+;	$t =	タグファイルの連続実行（拡張子を含まない）
+;	$M =	タグファイルを一行にまとめて実行（拡張子を含む）
+;	$m =	タグファイルを一行にまとめて実行（拡張子を含まない）
+;	$V =	カーソルファイルを内蔵ビュアで見る（必ず行の先頭に指定する）
+;	$$ =	"$" の入力
+;	$Z =	タグファイル名（アーカイブの解凍時のみ使用）
+;
+;▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲
+                                                                                          

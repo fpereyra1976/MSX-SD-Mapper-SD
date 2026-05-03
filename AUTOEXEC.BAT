@@ -1,0 +1,5 @@
+path=A:\;A:\UTIL\
+set expert = on
+mode 40
+ver
+sr
